@@ -41,7 +41,7 @@ public class OrderProcessor {
             // BUG[nivel-4]: o desconto deveria ser 10% (sub * 0.10), mas está somando em vez de subtrair.
             // Use o debugger para inspecionar "sub" e "discount" e corrigir.
             final double discount = computeDiscount(sub);
-            total = total + sub + discount; // <-- deveria ser:  t += sub - discount;
+            total += sub - discount; // <-- deveria ser:  t += sub - discount;
         }
         return total;
     }
