@@ -25,24 +25,29 @@ public class OrderProcessor {
         OrderProcessor p = new OrderProcessor();
 
         // BREAKPOINT sugerido: coloque um breakpoint na linha abaixo (Ctrl+F8 no keymap VSCode)
-        double total = p.calc(orders);
+        double total = p.calcDiscountedTotal(orders);
 
         System.out.println("Total com desconto: " + total);
     }
 
-    // TODO[nivel-3]: renomear este método "calc" para "calculateDiscountedTotal" (rename: F2)
+    // TODO[nivel-3]: renomear este método "calcDiscountedTotal" para "calculateDiscountedTotal" (rename: F2)
     // TODO[nivel-3]: extrair o cálculo do desconto para um método próprio (extract method)
-    double calc(List<Order> orders) {
-        double t = 0; // TODO[nivel-3]: renomear "t" -> "total" (rename: F2)
+    double calcDiscountedTotal(List<Order> orders) {
+        double total = 0; // TODO[nivel-3]: renomear "t" -> "total" (rename: F2)
         for (Order o : orders) {
             final double price = o.getPrice();
             double sub = price * o.getQuantity();
 
             // BUG[nivel-4]: o desconto deveria ser 10% (sub * 0.10), mas está somando em vez de subtrair.
             // Use o debugger para inspecionar "sub" e "discount" e corrigir.
-            double discount = sub * 0.10;
-            t = t + sub + discount; // <-- deveria ser:  t += sub - discount;
+            final double discount = computeDiscount(sub);
+            total = total + sub + discount; // <-- deveria ser:  t += sub - discount;
         }
-        return t;
+        return total;
+    }
+
+    private static double computeDiscount(double sub) {
+        double discount = sub * 0.10;
+        return discount;
     }
 }
